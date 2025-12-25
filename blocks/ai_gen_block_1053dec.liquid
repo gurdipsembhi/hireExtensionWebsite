@@ -1,0 +1,962 @@
+{% doc %}
+  @prompt
+    Create a professional hair extension store homepage with the following sections: a hero banner showcasing hair extensions, product category cards for different types (clip-ins, toppers, volumizers, patches), featured products grid with high-quality product images, customer testimonials section, and a clean navigation menu. Use an elegant, modern design with a beauty/hair care aesthetic, soft colors, and clear call-to-action buttons.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-hair-homepage-{{ ai_gen_id }} {
+    width: 100%;
+  }
+
+  .ai-hair-hero-{{ ai_gen_id }} {
+    position: relative;
+    min-height: {{ block.settings.hero_height }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: {{ block.settings.hero_overlay_color }};
+  }
+
+  .ai-hair-hero-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: {{ block.settings.hero_image_opacity | divided_by: 100.0 }};
+  }
+
+  .ai-hair-hero-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c0 100%);
+  }
+
+  .ai-hair-hero-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+  }
+
+  .ai-hair-hero-content-{{ ai_gen_id }} {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 800px;
+    color: {{ block.settings.hero_text_color }};
+  }
+
+  .ai-hair-hero-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.hero_title_size }}px;
+    margin: 0 0 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .ai-hair-hero-subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.hero_subtitle_size }}px;
+    margin: 0 0 32px;
+    opacity: 0.95;
+    line-height: 1.5;
+  }
+
+  .ai-hair-hero-button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 16px 40px;
+    background-color: {{ block.settings.hero_button_bg }};
+    color: {{ block.settings.hero_button_text_color }};
+    text-decoration: none;
+    border-radius: {{ block.settings.button_radius }}px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid {{ block.settings.hero_button_bg }};
+  }
+
+  .ai-hair-hero-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.hero_button_hover_bg }};
+    color: {{ block.settings.hero_button_hover_text_color }};
+    border-color: {{ block.settings.hero_button_hover_bg }};
+    transform: translateY(-2px);
+  }
+
+  .ai-hair-section-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding }}px 20px;
+    background-color: {{ block.settings.section_bg_color }};
+  }
+
+  .ai-hair-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-hair-section-title-{{ ai_gen_id }} {
+    text-align: center;
+    font-size: {{ block.settings.section_title_size }}px;
+    margin: 0 0 16px;
+    color: {{ block.settings.section_text_color }};
+    font-weight: 700;
+  }
+
+  .ai-hair-section-subtitle-{{ ai_gen_id }} {
+    text-align: center;
+    font-size: 16px;
+    margin: 0 0 48px;
+    color: {{ block.settings.section_text_color }};
+    opacity: 0.8;
+  }
+
+  .ai-hair-categories-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .ai-hair-category-card-{{ ai_gen_id }} {
+    position: relative;
+    border-radius: {{ block.settings.card_radius }}px;
+    overflow: hidden;
+    background-color: {{ block.settings.card_bg_color }};
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+  }
+
+  .ai-hair-category-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .ai-hair-category-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    overflow: hidden;
+    background-color: #f5f5f5;
+  }
+
+  .ai-hair-category-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-hair-category-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c0 100%);
+  }
+
+  .ai-hair-category-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+  }
+
+  .ai-hair-category-content-{{ ai_gen_id }} {
+    padding: 20px;
+    text-align: center;
+  }
+
+  .ai-hair-category-title-{{ ai_gen_id }} {
+    font-size: 20px;
+    margin: 0 0 8px;
+    color: {{ block.settings.card_text_color }};
+    font-weight: 600;
+  }
+
+  .ai-hair-category-description-{{ ai_gen_id }} {
+    font-size: 14px;
+    margin: 0;
+    color: {{ block.settings.card_text_color }};
+    opacity: 0.7;
+  }
+
+  .ai-hair-products-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+  }
+
+  .ai-hair-product-card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_bg_color }};
+    border-radius: {{ block.settings.card_radius }}px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+  }
+
+  .ai-hair-product-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .ai-hair-product-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-top: 125%;
+    overflow: hidden;
+    background-color: #f5f5f5;
+  }
+
+  .ai-hair-product-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-hair-product-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c0 100%);
+  }
+
+  .ai-hair-product-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+  }
+
+  .ai-hair-product-content-{{ ai_gen_id }} {
+    padding: 20px;
+  }
+
+  .ai-hair-product-title-{{ ai_gen_id }} {
+    font-size: 18px;
+    margin: 0 0 8px;
+    color: {{ block.settings.card_text_color }};
+    font-weight: 600;
+  }
+
+  .ai-hair-product-price-{{ ai_gen_id }} {
+    font-size: 20px;
+    margin: 0;
+    color: {{ block.settings.card_text_color }};
+    font-weight: 700;
+  }
+
+  .ai-hair-testimonials-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+  }
+
+  .ai-hair-testimonial-card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_bg_color }};
+    border-radius: {{ block.settings.card_radius }}px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
+
+  .ai-hair-testimonial-stars-{{ ai_gen_id }} {
+    color: {{ block.settings.star_color }};
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .ai-hair-testimonial-text-{{ ai_gen_id }} {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+    color: {{ block.settings.card_text_color }};
+    font-style: italic;
+  }
+
+  .ai-hair-testimonial-author-{{ ai_gen_id }} {
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ block.settings.card_text_color }};
+    margin: 0;
+  }
+
+  .ai-hair-empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 40px 20px;
+    color: {{ block.settings.section_text_color }};
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-hair-hero-{{ ai_gen_id }} {
+      min-height: {{ block.settings.hero_height | times: 0.7 }}px;
+    }
+
+    .ai-hair-hero-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.hero_title_size | times: 0.6 }}px;
+    }
+
+    .ai-hair-hero-subtitle-{{ ai_gen_id }} {
+      font-size: {{ block.settings.hero_subtitle_size | times: 0.8 }}px;
+    }
+
+    .ai-hair-section-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.section_title_size | times: 0.7 }}px;
+    }
+
+    .ai-hair-categories-{{ ai_gen_id }} {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .ai-hair-products-{{ ai_gen_id }} {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .ai-hair-testimonials-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-hair-homepage-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <section class="ai-hair-hero-{{ ai_gen_id }}">
+    {% if block.settings.hero_image %}
+      <img
+        src="{{ block.settings.hero_image | image_url: width: 2000 }}"
+        alt="{{ block.settings.hero_image.alt | escape }}"
+        class="ai-hair-hero-image-{{ ai_gen_id }}"
+        loading="eager"
+        width="{{ block.settings.hero_image.width }}"
+        height="{{ block.settings.hero_image.height }}"
+      >
+    {% else %}
+      <div class="ai-hair-hero-placeholder-{{ ai_gen_id }}">
+        {{ 'hero-apparel-1' | placeholder_svg_tag }}
+      </div>
+    {% endif %}
+    
+    <div class="ai-hair-hero-content-{{ ai_gen_id }}">
+      {% if block.settings.hero_title != blank %}
+        <h1 class="ai-hair-hero-title-{{ ai_gen_id }}">{{ block.settings.hero_title }}</h1>
+      {% endif %}
+      
+      {% if block.settings.hero_subtitle != blank %}
+        <p class="ai-hair-hero-subtitle-{{ ai_gen_id }}">{{ block.settings.hero_subtitle }}</p>
+      {% endif %}
+      
+      {% if block.settings.hero_button_label != blank %}
+        <a href="{{ block.settings.hero_button_link }}" class="ai-hair-hero-button-{{ ai_gen_id }}">
+          {{ block.settings.hero_button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if block.settings.show_categories %}
+    <section class="ai-hair-section-{{ ai_gen_id }}">
+      <div class="ai-hair-container-{{ ai_gen_id }}">
+        {% if block.settings.categories_title != blank %}
+          <h2 class="ai-hair-section-title-{{ ai_gen_id }}">{{ block.settings.categories_title }}</h2>
+        {% endif %}
+        
+        {% if block.settings.categories_subtitle != blank %}
+          <p class="ai-hair-section-subtitle-{{ ai_gen_id }}">{{ block.settings.categories_subtitle }}</p>
+        {% endif %}
+        
+        <div class="ai-hair-categories-{{ ai_gen_id }}">
+          {% for i in (1..4) %}
+            {% liquid
+              assign collection_key = 'category_' | append: i | append: '_collection'
+              assign title_key = 'category_' | append: i | append: '_title'
+              assign desc_key = 'category_' | append: i | append: '_description'
+              assign image_key = 'category_' | append: i | append: '_image'
+              
+              assign collection = block.settings[collection_key]
+              assign title = block.settings[title_key]
+              assign description = block.settings[desc_key]
+              assign image = block.settings[image_key]
+            %}
+            
+            {% if collection != blank %}
+              <a href="{{ collection.url }}" class="ai-hair-category-card-{{ ai_gen_id }}">
+                <div class="ai-hair-category-image-wrapper-{{ ai_gen_id }}">
+                  {% if image %}
+                    <img
+                      src="{{ image | image_url: width: 600 }}"
+                      alt="{{ image.alt | escape }}"
+                      class="ai-hair-category-image-{{ ai_gen_id }}"
+                      loading="lazy"
+                      width="600"
+                      height="600"
+                    >
+                  {% elsif collection.featured_image %}
+                    <img
+                      src="{{ collection.featured_image | image_url: width: 600 }}"
+                      alt="{{ collection.featured_image.alt | escape }}"
+                      class="ai-hair-category-image-{{ ai_gen_id }}"
+                      loading="lazy"
+                      width="600"
+                      height="600"
+                    >
+                  {% else %}
+                    <div class="ai-hair-category-placeholder-{{ ai_gen_id }}">
+                      {{ 'collection-apparel-1' | placeholder_svg_tag }}
+                    </div>
+                  {% endif %}
+                </div>
+                
+                <div class="ai-hair-category-content-{{ ai_gen_id }}">
+                  <h3 class="ai-hair-category-title-{{ ai_gen_id }}">
+                    {% if title != blank %}
+                      {{ title }}
+                    {% else %}
+                      {{ collection.title }}
+                    {% endif %}
+                  </h3>
+                  
+                  {% if description != blank %}
+                    <p class="ai-hair-category-description-{{ ai_gen_id }}">{{ description }}</p>
+                  {% endif %}
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if block.settings.show_products %}
+    <section class="ai-hair-section-{{ ai_gen_id }}" style="background-color: {{ block.settings.products_bg_color }};">
+      <div class="ai-hair-container-{{ ai_gen_id }}">
+        {% if block.settings.products_title != blank %}
+          <h2 class="ai-hair-section-title-{{ ai_gen_id }}">{{ block.settings.products_title }}</h2>
+        {% endif %}
+        
+        {% if block.settings.products_subtitle != blank %}
+          <p class="ai-hair-section-subtitle-{{ ai_gen_id }}">{{ block.settings.products_subtitle }}</p>
+        {% endif %}
+        
+        {% if block.settings.featured_products != blank %}
+          <div class="ai-hair-products-{{ ai_gen_id }}">
+            {% for product in block.settings.featured_products %}
+              <a href="{{ product.url }}" class="ai-hair-product-card-{{ ai_gen_id }}">
+                <div class="ai-hair-product-image-wrapper-{{ ai_gen_id }}">
+                  {% if product.featured_image %}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 600 }}"
+                      alt="{{ product.featured_image.alt | escape }}"
+                      class="ai-hair-product-image-{{ ai_gen_id }}"
+                      loading="lazy"
+                      width="600"
+                      height="750"
+                    >
+                  {% else %}
+                    <div class="ai-hair-product-placeholder-{{ ai_gen_id }}">
+                      {{ 'product-apparel-1' | placeholder_svg_tag }}
+                    </div>
+                  {% endif %}
+                </div>
+                
+                <div class="ai-hair-product-content-{{ ai_gen_id }}">
+                  <h3 class="ai-hair-product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                  <p class="ai-hair-product-price-{{ ai_gen_id }}">{{ product.price | money }}</p>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="ai-hair-empty-state-{{ ai_gen_id }}">
+            Next, add featured products to showcase
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if block.settings.show_testimonials %}
+    <section class="ai-hair-section-{{ ai_gen_id }}">
+      <div class="ai-hair-container-{{ ai_gen_id }}">
+        {% if block.settings.testimonials_title != blank %}
+          <h2 class="ai-hair-section-title-{{ ai_gen_id }}">{{ block.settings.testimonials_title }}</h2>
+        {% endif %}
+        
+        {% if block.settings.testimonials_subtitle != blank %}
+          <p class="ai-hair-section-subtitle-{{ ai_gen_id }}">{{ block.settings.testimonials_subtitle }}</p>
+        {% endif %}
+        
+        <div class="ai-hair-testimonials-{{ ai_gen_id }}">
+          {% for i in (1..3) %}
+            {% liquid
+              assign text_key = 'testimonial_' | append: i | append: '_text'
+              assign author_key = 'testimonial_' | append: i | append: '_author'
+              assign rating_key = 'testimonial_' | append: i | append: '_rating'
+              
+              assign text = block.settings[text_key]
+              assign author = block.settings[author_key]
+              assign rating = block.settings[rating_key]
+            %}
+            
+            {% if text != blank %}
+              <div class="ai-hair-testimonial-card-{{ ai_gen_id }}">
+                <div class="ai-hair-testimonial-stars-{{ ai_gen_id }}">
+                  {% for star in (1..rating) %}★{% endfor %}
+                </div>
+                
+                <p class="ai-hair-testimonial-text-{{ ai_gen_id }}">"{{ text }}"</p>
+                
+                {% if author != blank %}
+                  <p class="ai-hair-testimonial-author-{{ ai_gen_id }}">— {{ author }}</p>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Hair extension homepage",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Hero height",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "hero_image_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Image opacity",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Title",
+      "default": "Luxurious Hair Extensions"
+    },
+    {
+      "type": "range",
+      "id": "hero_title_size",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Title size",
+      "default": 56
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Subtitle",
+      "default": "Transform your look with premium quality hair extensions"
+    },
+    {
+      "type": "range",
+      "id": "hero_subtitle_size",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "hero_button_label",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "hero_overlay_color",
+      "label": "Overlay color",
+      "default": "#f5e6d3"
+    },
+    {
+      "type": "color",
+      "id": "hero_text_color",
+      "label": "Text color",
+      "default": "#2c2c2c"
+    },
+    {
+      "type": "color",
+      "id": "hero_button_bg",
+      "label": "Button background",
+      "default": "#2c2c2c"
+    },
+    {
+      "type": "color",
+      "id": "hero_button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "hero_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "hero_button_hover_text_color",
+      "label": "Button hover text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Product categories"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_categories",
+      "label": "Show categories section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "categories_title",
+      "label": "Section title",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "textarea",
+      "id": "categories_subtitle",
+      "label": "Section subtitle",
+      "default": "Find the perfect hair extension type for your needs"
+    },
+    {
+      "type": "collection",
+      "id": "category_1_collection",
+      "label": "Category 1 collection"
+    },
+    {
+      "type": "text",
+      "id": "category_1_title",
+      "label": "Category 1 title",
+      "default": "Clip-In Extensions"
+    },
+    {
+      "type": "text",
+      "id": "category_1_description",
+      "label": "Category 1 description",
+      "default": "Easy to apply, instant volume"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_1_image",
+      "label": "Category 1 image"
+    },
+    {
+      "type": "collection",
+      "id": "category_2_collection",
+      "label": "Category 2 collection"
+    },
+    {
+      "type": "text",
+      "id": "category_2_title",
+      "label": "Category 2 title",
+      "default": "Hair Toppers"
+    },
+    {
+      "type": "text",
+      "id": "category_2_description",
+      "label": "Category 2 description",
+      "default": "Natural coverage solutions"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_2_image",
+      "label": "Category 2 image"
+    },
+    {
+      "type": "collection",
+      "id": "category_3_collection",
+      "label": "Category 3 collection"
+    },
+    {
+      "type": "text",
+      "id": "category_3_title",
+      "label": "Category 3 title",
+      "default": "Volumizers"
+    },
+    {
+      "type": "text",
+      "id": "category_3_description",
+      "label": "Category 3 description",
+      "default": "Add fullness and body"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_3_image",
+      "label": "Category 3 image"
+    },
+    {
+      "type": "collection",
+      "id": "category_4_collection",
+      "label": "Category 4 collection"
+    },
+    {
+      "type": "text",
+      "id": "category_4_title",
+      "label": "Category 4 title",
+      "default": "Hair Patches"
+    },
+    {
+      "type": "text",
+      "id": "category_4_description",
+      "label": "Category 4 description",
+      "default": "Targeted coverage"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_4_image",
+      "label": "Category 4 image"
+    },
+    {
+      "type": "header",
+      "content": "Featured products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "Show products section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "products_title",
+      "label": "Section title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "textarea",
+      "id": "products_subtitle",
+      "label": "Section subtitle",
+      "default": "Discover our most popular hair extensions"
+    },
+    {
+      "type": "product_list",
+      "id": "featured_products",
+      "label": "Products",
+      "limit": 8
+    },
+    {
+      "type": "color",
+      "id": "products_bg_color",
+      "label": "Background color",
+      "default": "#faf8f5"
+    },
+    {
+      "type": "header",
+      "content": "Customer testimonials"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_testimonials",
+      "label": "Show testimonials section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "testimonials_title",
+      "label": "Section title",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "textarea",
+      "id": "testimonials_subtitle",
+      "label": "Section subtitle",
+      "default": "Real reviews from real customers"
+    },
+    {
+      "type": "textarea",
+      "id": "testimonial_1_text",
+      "label": "Testimonial 1 text",
+      "default": "These extensions are absolutely amazing! The quality is outstanding and they blend perfectly with my natural hair."
+    },
+    {
+      "type": "text",
+      "id": "testimonial_1_author",
+      "label": "Testimonial 1 author",
+      "default": "Sarah M."
+    },
+    {
+      "type": "range",
+      "id": "testimonial_1_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Testimonial 1 rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "testimonial_2_text",
+      "label": "Testimonial 2 text",
+      "default": "I've tried many brands, but these are by far the best. So natural looking and easy to apply!"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_2_author",
+      "label": "Testimonial 2 author",
+      "default": "Jessica L."
+    },
+    {
+      "type": "range",
+      "id": "testimonial_2_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Testimonial 2 rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "testimonial_3_text",
+      "label": "Testimonial 3 text",
+      "default": "The customer service is excellent and the products are top quality. Highly recommend!"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_3_author",
+      "label": "Testimonial 3 author",
+      "default": "Emily R."
+    },
+    {
+      "type": "range",
+      "id": "testimonial_3_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Testimonial 3 rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_title_size",
+      "min": 24,
+      "max": 56,
+      "step": 4,
+      "unit": "px",
+      "label": "Section title size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "section_text_color",
+      "label": "Section text",
+      "default": "#2c2c2c"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text",
+      "default": "#2c2c2c"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star rating color",
+      "default": "#f5c518"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hair extension homepage"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,390 @@
+{% liquid
+  assign card_width_desktop = 230
+  assign card_width_mobile = 180
+  assign card_height_desktop = 340
+  assign card_height_mobile = 280
+  
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign fetch_priority = 'high'
+  endif
+%}
+
+<section 
+  class="video-reel-marquee color-{{ section.settings.color_scheme }}" 
+  data-section-id="{{ section.id }}"
+>
+  <div class="page-width">
+    {% if section.settings.heading != blank %}
+      <header class="video-reel-marquee__header">
+        <h2 class="video-reel-marquee__title h2">
+          {{ section.settings.heading }}
+        </h2>
+      </header>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="video-reel-marquee__outer" data-marquee-speed="{{ section.settings.speed }}">
+        <div class="video-reel-marquee__track">
+          {%- comment -%} Duplicate blocks twice for seamless infinite scroll {%- endcomment -%}
+          {% for i in (1..2) %}
+            {% for block in section.blocks %}
+              <div
+                class="video-reel-marquee__item"
+                {{ block.shopify_attributes }}
+              >
+                <div class="video-reel-marquee__media">
+                  {% liquid
+                    assign has_video = false
+                    assign has_thumbnail = false
+                    
+                    if block.settings.video != blank
+                      assign has_video = true
+                    endif
+                    
+                    if block.settings.thumbnail != blank
+                      assign has_thumbnail = true
+                    endif
+                  %}
+
+                  {%- if has_video -%}
+                    <div class="video-reel-marquee__video-wrapper">
+                      {{- block.settings.video 
+                        | video_tag:
+                          image_size: '600x',
+                          autoplay: true,
+                          loop: true,
+                          controls: false,
+                          muted: true,
+                          class: 'video-reel-marquee__video'
+                      -}}
+                    </div>
+                  {%- elsif has_thumbnail -%}
+                    {{- block.settings.thumbnail 
+                      | image_url: width: 600 
+                      | image_tag:
+                        width: block.settings.thumbnail.width,
+                        height: block.settings.thumbnail.height,
+                        loading: 'lazy',
+                        sizes: '(min-width: 990px) 260px, 200px',
+                        widths: '200, 260, 400, 520',
+                        class: 'video-reel-marquee__thumb',
+                        alt: block.settings.caption | default: 'Video thumbnail',
+                        fetchpriority: fetch_priority
+                    -}}
+                  {%- else -%}
+                    <div class="video-reel-marquee__thumb video-reel-marquee__thumb--placeholder">
+                      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="currentColor" opacity="0.3"/>
+                      </svg>
+                      <p class="video-reel-marquee__placeholder-text">No media</p>
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {% if block.settings.caption != blank %}
+                  <p class="video-reel-marquee__caption caption">
+                    {{ block.settings.caption }}
+                  </p>
+                {% endif %}
+              </div>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="video-reel-marquee__empty placeholder">
+        <p>Add video blocks to display the reel.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .video-reel-marquee {
+    padding-block: 40px;
+    overflow: hidden;
+  }
+
+  .video-reel-marquee__header {
+    text-align: center;
+    margin-block-end: 32px;
+  }
+
+  .video-reel-marquee__title {
+    margin: 0;
+  }
+
+  /* Marquee container */
+  .video-reel-marquee__outer {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 2%,
+      black 98%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 2%,
+      black 98%,
+      transparent
+    );
+  }
+
+  .video-reel-marquee__track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: video-reel-scroll var(--marquee-duration, 40s) linear infinite;
+    will-change: transform;
+  }
+
+  .video-reel-marquee__track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Speed variations */
+  .video-reel-marquee__outer[data-marquee-speed="slow"] .video-reel-marquee__track {
+    --marquee-duration: 60s;
+  }
+
+  .video-reel-marquee__outer[data-marquee-speed="medium"] .video-reel-marquee__track {
+    --marquee-duration: 40s;
+  }
+
+  .video-reel-marquee__outer[data-marquee-speed="fast"] .video-reel-marquee__track {
+    --marquee-duration: 25s;
+  }
+
+  /* Individual card */
+  .video-reel-marquee__item {
+    flex: 0 0 auto;
+    width: 230px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .video-reel-marquee__item:hover {
+    transform: scale(1.03);
+  }
+
+  /* Media wrapper */
+  .video-reel-marquee__media {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgb(var(--color-background));
+    aspect-ratio: 9 / 16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Video wrapper and element */
+  .video-reel-marquee__video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-reel-marquee__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* Thumbnail image */
+  .video-reel-marquee__thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* Placeholder styling */
+  .video-reel-marquee__thumb--placeholder {
+    background: linear-gradient(135deg, 
+      rgb(var(--color-background)) 0%, 
+      rgba(var(--color-foreground), 0.05) 100%
+    );
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(var(--color-foreground), 0.4);
+  }
+
+  .video-reel-marquee__thumb--placeholder svg {
+    width: 60px;
+    height: 60px;
+    opacity: 0.5;
+  }
+
+  .video-reel-marquee__placeholder-text {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* Caption */
+  .video-reel-marquee__caption {
+    margin-block-start: 10px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* Empty state */
+  .video-reel-marquee__empty {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  /* Mobile responsive */
+  @media screen and (max-width: 768px) {
+    .video-reel-marquee {
+      padding-block: 30px;
+    }
+
+    .video-reel-marquee__header {
+      margin-block-end: 24px;
+    }
+
+    .video-reel-marquee__item {
+      width: 180px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .video-reel-marquee__item {
+      width: 160px;
+    }
+  }
+
+  /* Marquee animation */
+  @keyframes video-reel-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Accessibility: Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    .video-reel-marquee__track {
+      animation: none;
+    }
+    
+    .video-reel-marquee__item:hover {
+      transform: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Video Reel Marquee",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get Shaadi Ready With Us"
+    },
+    {
+      "type": "select",
+      "id": "speed",
+      "label": "Scroll Speed",
+      "default": "medium",
+      "options": [
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video Card",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Upload MP4 with H.264 codec. Recommended: 9:16 aspect ratio, under 10MB."
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail (Fallback)",
+          "info": "Shown if video is not uploaded. Recommended: 600x1067px (9:16 ratio)."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Premium hairstyle look"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Video Reel Marquee",
+      "category": "Video",
+      "blocks": [
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

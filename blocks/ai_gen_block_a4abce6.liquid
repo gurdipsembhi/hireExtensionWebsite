@@ -1,0 +1,1363 @@
+{% doc %}
+  @prompt
+    Prompt: Create an E-Commerce Product Page for Hair Extensions
+    
+    Design a professional product page for clip-in hair extensions with the following elements:
+    
+    Layout:
+    
+    Left side: Large product image showcase with a close-up texture view of the hair extensions
+    
+    Right side: Complete product information panel
+    
+    Small thumbnail images vertically stacked on the left side showing different views and model wearing the product
+    
+    Product Information Section:
+    
+    Product title: "24" Classic Mocha Brown Balayage Clip-Ins (240g)"
+    
+    Star rating display with review count (e.g., 4.5 stars with 4844 reviews)
+    
+    Promotional badge: "Take 25% Off Sitewide"
+    
+    Pricing: Strike-through original price (Rs. 54,000) and discounted price in red (Rs. 41,000)
+    
+    Product Specifications:
+    
+    "Best For:" section indicating hair type compatibility
+    
+    "Color:" section with detailed color description (e.g., "Mocha Brown base painted with Chestnut Brown highlights")
+    
+    Color palette selector showing 20+ color swatches in a grid format
+    
+    "Length:" selector with radio buttons for 16", 20", and 24" options
+    
+    Link: "Which length is for me?"
+    
+    Call-to-Action:
+    
+    Large black button: "ADD TO BAG"
+    
+    Repeat promotional text below button
+    
+    Additional Features:
+    
+    Expandable "Description" and "FAQs" sections with plus icons
+    
+    Corner banner: "Get $20 Off" diagonal ribbon
+    
+    Help/chat icon in bottom right corner
+    
+    Clean, modern design with white background and clear typography
+    
+    Style: Professional e-commerce aesthetic, feminine and elegant, with emphasis on product visualization and easy navigation​, also add the colour option menu not the default colour , also add colour category option  
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-product-page-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .ai-product-page__container-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    position: relative;
+  }
+
+  .ai-product-page__media-section-{{ ai_gen_id }} {
+    display: flex;
+    gap: 16px;
+  }
+
+  .ai-product-page__thumbnails-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 80px;
+  }
+
+  .ai-product-page__thumbnail-{{ ai_gen_id }} {
+    width: 80px;
+    height: 80px;
+    border: 2px solid {{ block.settings.thumbnail_border_color }};
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+  }
+
+  .ai-product-page__thumbnail-{{ ai_gen_id }}.active {
+    border-color: {{ block.settings.thumbnail_active_color }};
+  }
+
+  .ai-product-page__thumbnail-{{ ai_gen_id }}:hover {
+    border-color: {{ block.settings.thumbnail_hover_color }};
+  }
+
+  .ai-product-page__thumbnail-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-product-page__main-image-{{ ai_gen_id }} {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+  }
+
+  .ai-product-page__main-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .ai-product-page__corner-badge-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: {{ block.settings.corner_badge_bg }};
+    color: {{ block.settings.corner_badge_text_color }};
+    padding: 8px 40px;
+    font-size: 14px;
+    font-weight: 600;
+    transform: rotate(45deg) translate(30%, -50%);
+    transform-origin: top right;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-product-page__info-section-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ai-product-page__promo-badge-{{ ai_gen_id }} {
+    background-color: {{ block.settings.promo_badge_bg }};
+    color: {{ block.settings.promo_badge_text_color }};
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .ai-product-page__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    font-weight: 700;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .ai-product-page__rating-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-product-page__stars-{{ ai_gen_id }} {
+    display: flex;
+    gap: 2px;
+    color: {{ block.settings.star_color }};
+  }
+
+  .ai-product-page__price-section-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ai-product-page__original-price-{{ ai_gen_id }} {
+    font-size: 20px;
+    color: {{ block.settings.original_price_color }};
+    text-decoration: line-through;
+  }
+
+  .ai-product-page__sale-price-{{ ai_gen_id }} {
+    font-size: 28px;
+    font-weight: 700;
+    color: {{ block.settings.sale_price_color }};
+  }
+
+  .ai-product-page__spec-section-{{ ai_gen_id }} {
+    border-top: 1px solid {{ block.settings.divider_color }};
+    border-bottom: 1px solid {{ block.settings.divider_color }};
+    padding: 20px 0;
+  }
+
+  .ai-product-page__spec-item-{{ ai_gen_id }} {
+    margin-bottom: 20px;
+  }
+
+  .ai-product-page__spec-item-{{ ai_gen_id }}:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-product-page__spec-label-{{ ai_gen_id }} {
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    margin-bottom: 8px;
+  }
+
+  .ai-product-page__spec-value-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.8;
+  }
+
+  .ai-product-page__color-categories-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .ai-product-page__color-category-{{ ai_gen_id }} {
+    padding: 6px 16px;
+    border: 2px solid {{ block.settings.category_border_color }};
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ai-product-page__color-category-{{ ai_gen_id }}:hover {
+    border-color: {{ block.settings.category_hover_border }};
+  }
+
+  .ai-product-page__color-category-{{ ai_gen_id }}.active {
+    background-color: {{ block.settings.category_active_bg }};
+    color: {{ block.settings.category_active_text }};
+    border-color: {{ block.settings.category_active_border }};
+  }
+
+  .ai-product-page__color-swatches-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+    gap: 8px;
+    max-width: 400px;
+  }
+
+  .ai-product-page__color-swatch-{{ ai_gen_id }} {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid {{ block.settings.swatch_border_color }};
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    position: relative;
+  }
+
+  .ai-product-page__color-swatch-{{ ai_gen_id }}:hover {
+    transform: scale(1.1);
+    border-color: {{ block.settings.swatch_hover_color }};
+  }
+
+  .ai-product-page__color-swatch-{{ ai_gen_id }}.selected {
+    border-color: {{ block.settings.swatch_selected_color }};
+    border-width: 3px;
+  }
+
+  .ai-product-page__color-swatch-{{ ai_gen_id }}.unavailable {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .ai-product-page__color-swatch-{{ ai_gen_id }}.unavailable::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background-color: {{ block.settings.text_color }};
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .ai-product-page__color-swatch-{{ ai_gen_id }}.hidden {
+    display: none;
+  }
+
+  .ai-product-page__variant-dropdown-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid {{ block.settings.option_border_color }};
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    background-color: {{ block.settings.background_color }};
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+
+  .ai-product-page__variant-dropdown-{{ ai_gen_id }}:hover {
+    border-color: {{ block.settings.option_hover_border }};
+  }
+
+  .ai-product-page__variant-dropdown-{{ ai_gen_id }}:focus {
+    outline: none;
+    border-color: {{ block.settings.option_selected_border }};
+  }
+
+  .ai-product-page__length-options-{{ ai_gen_id }} {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .ai-product-page__length-option-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  .ai-product-page__length-radio-{{ ai_gen_id }} {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ai-product-page__length-label-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 2px solid {{ block.settings.option_border_color }};
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ai-product-page__length-radio-{{ ai_gen_id }}:checked + .ai-product-page__length-label-{{ ai_gen_id }} {
+    background-color: {{ block.settings.option_selected_bg }};
+    color: {{ block.settings.option_selected_text }};
+    border-color: {{ block.settings.option_selected_border }};
+  }
+
+  .ai-product-page__length-label-{{ ai_gen_id }}:hover {
+    border-color: {{ block.settings.option_hover_border }};
+  }
+
+  .ai-product-page__help-link-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.link_color }};
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-block;
+  }
+
+  .ai-product-page__add-to-bag-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 16px 32px;
+    background-color: {{ block.settings.button_bg }};
+    color: {{ block.settings.button_text }};
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-product-page__add-to-bag-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_bg }};
+  }
+
+  .ai-product-page__add-to-bag-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ai-product-page__promo-repeat-{{ ai_gen_id }} {
+    text-align: center;
+    font-size: 14px;
+    color: {{ block.settings.promo_badge_text_color }};
+    font-weight: 600;
+  }
+
+  .ai-product-page__accordion-{{ ai_gen_id }} {
+    border-top: 1px solid {{ block.settings.divider_color }};
+  }
+
+  .ai-product-page__accordion-item-{{ ai_gen_id }} {
+    border-bottom: 1px solid {{ block.settings.divider_color }};
+  }
+
+  .ai-product-page__accordion-header-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 20px 0;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    text-align: left;
+  }
+
+  .ai-product-page__accordion-icon-{{ ai_gen_id }} {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-product-page__accordion-header-{{ ai_gen_id }}.active .ai-product-page__accordion-icon-{{ ai_gen_id }} {
+    transform: rotate(45deg);
+  }
+
+  .ai-product-page__accordion-content-{{ ai_gen_id }} {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .ai-product-page__accordion-content-{{ ai_gen_id }}.active {
+    max-height: 500px;
+    padding-bottom: 20px;
+  }
+
+  .ai-product-page__accordion-text-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  .ai-product-page__help-icon-{{ ai_gen_id }} {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: {{ block.settings.help_icon_bg }};
+    color: {{ block.settings.help_icon_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+  }
+
+  @media screen and (max-width: 990px) {
+    .ai-product-page__container-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .ai-product-page__thumbnails-{{ ai_gen_id }} {
+      flex-direction: row;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .ai-product-page__media-section-{{ ai_gen_id }} {
+      flex-direction: column-reverse;
+    }
+
+    .ai-product-page__title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.8 }}px;
+    }
+  }
+{% endstyle %}
+
+<product-page-{{ ai_gen_id }} class="ai-product-page-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-product-page__container-{{ ai_gen_id }}">
+    <div class="ai-product-page__media-section-{{ ai_gen_id }}">
+      <div class="ai-product-page__thumbnails-{{ ai_gen_id }}">
+        {% if product.images.size > 0 %}
+          {% for image in product.images limit: 5 %}
+            <div class="ai-product-page__thumbnail-{{ ai_gen_id }} {% if forloop.first %}active{% endif %}" data-image-index="{{ forloop.index0 }}">
+              <img src="{{ image | image_url: width: 100 }}" alt="{{ image.alt | escape }}" loading="lazy">
+            </div>
+          {% endfor %}
+        {% else %}
+          {% for i in (1..3) %}
+            <div class="ai-product-page__thumbnail-{{ ai_gen_id }} {% if forloop.first %}active{% endif %}">
+              {{ 'product-1' | placeholder_svg_tag }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="ai-product-page__main-image-{{ ai_gen_id }}">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | escape }}" id="main-image-{{ ai_gen_id }}">
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag }}
+        {% endif %}
+        
+        {% if block.settings.show_corner_badge %}
+          <div class="ai-product-page__corner-badge-{{ ai_gen_id }}">
+            {{ block.settings.corner_badge_text }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="ai-product-page__info-section-{{ ai_gen_id }}">
+      {% if block.settings.show_promo_badge %}
+        <div class="ai-product-page__promo-badge-{{ ai_gen_id }}">
+          {{ block.settings.promo_badge_text }}
+        </div>
+      {% endif %}
+
+      <h1 class="ai-product-page__title-{{ ai_gen_id }}">
+        {% if product.title != blank %}
+          {{ product.title }}
+        {% else %}
+          24" Classic Mocha Brown Balayage Clip-Ins (240g)
+        {% endif %}
+      </h1>
+
+      {% if block.settings.show_rating %}
+        <div class="ai-product-page__rating-{{ ai_gen_id }}">
+          <div class="ai-product-page__stars-{{ ai_gen_id }}">
+            {% for i in (1..5) %}
+              <span>★</span>
+            {% endfor %}
+          </div>
+          <span>{{ block.settings.rating_value }} ({{ block.settings.review_count }} reviews)</span>
+        </div>
+      {% endif %}
+
+      <div class="ai-product-page__price-section-{{ ai_gen_id }}">
+        {% if product.compare_at_price > product.price %}
+          <span class="ai-product-page__original-price-{{ ai_gen_id }}">
+            {{ product.compare_at_price | money }}
+          </span>
+          <span class="ai-product-page__sale-price-{{ ai_gen_id }}">
+            {{ product.price | money }}
+          </span>
+        {% else %}
+          <span class="ai-product-page__sale-price-{{ ai_gen_id }}">
+            {% if product.price %}
+              {{ product.price | money }}
+            {% else %}
+              Rs. 41,000
+            {% endif %}
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="ai-product-page__spec-section-{{ ai_gen_id }}">
+        {% if block.settings.best_for_text != blank %}
+          <div class="ai-product-page__spec-item-{{ ai_gen_id }}">
+            <div class="ai-product-page__spec-label-{{ ai_gen_id }}">Best For:</div>
+            <div class="ai-product-page__spec-value-{{ ai_gen_id }}">{{ block.settings.best_for_text }}</div>
+          </div>
+        {% endif %}
+
+        {% if product.options_with_values.size > 0 %}
+          {% for option in product.options_with_values %}
+            {% assign option_name_downcase = option.name | downcase %}
+            {% if option_name_downcase contains 'color' or option_name_downcase contains 'colour' %}
+              <div class="ai-product-page__spec-item-{{ ai_gen_id }}">
+                <div class="ai-product-page__spec-label-{{ ai_gen_id }}">{{ option.name }}:</div>
+                
+                {% if block.settings.show_color_categories %}
+                  <div class="ai-product-page__color-categories-{{ ai_gen_id }}">
+                    {% assign categories = block.settings.color_categories | split: ',' %}
+                    <button class="ai-product-page__color-category-{{ ai_gen_id }} active" data-category="all">All</button>
+                    {% for category in categories %}
+                      {% assign trimmed_category = category | strip %}
+                      <button class="ai-product-page__color-category-{{ ai_gen_id }}" data-category="{{ trimmed_category | handle }}">{{ trimmed_category }}</button>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                
+                {% if block.settings.color_display_style == 'swatches' %}
+                  <div class="ai-product-page__color-swatches-{{ ai_gen_id }}">
+                    {% for value in option.values %}
+                      {% assign variant_available = false %}
+                      {% for variant in product.variants %}
+                        {% if variant.option1 == value or variant.option2 == value or variant.option3 == value %}
+                          {% if variant.available %}
+                            {% assign variant_available = true %}
+                            {% break %}
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                      
+                      {% assign color_value = value | downcase | replace: ' ', '-' %}
+                      {% assign color_category = '' %}
+                      {% for tag in product.tags %}
+                        {% assign tag_downcase = tag | downcase %}
+                        {% if tag_downcase contains 'color-category:' %}
+                          {% assign parts = tag | split: ':' %}
+                          {% if parts.size > 1 %}
+                            {% assign tag_color = parts[1] | strip | downcase %}
+                            {% assign value_downcase = value | downcase %}
+                            {% if tag_color contains value_downcase or value_downcase contains tag_color %}
+                              {% assign color_category = parts[1] | strip | handle %}
+                            {% endif %}
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                      
+                      <div 
+                        class="ai-product-page__color-swatch-{{ ai_gen_id }} {% if forloop.first %}selected{% endif %} {% unless variant_available %}unavailable{% endunless %}" 
+                        data-color-value="{{ value | escape }}"
+                        data-option-position="{{ option.position }}"
+                        data-color-category="{{ color_category }}"
+                        style="background-color: {{ color_value }};"
+                        title="{{ value }}"
+                      ></div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <select class="ai-product-page__variant-dropdown-{{ ai_gen_id }}" data-option-position="{{ option.position }}">
+                    {% for value in option.values %}
+                      <option value="{{ value | escape }}">{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {% if block.settings.color_description != blank %}
+            <div class="ai-product-page__spec-item-{{ ai_gen_id }}">
+              <div class="ai-product-page__spec-label-{{ ai_gen_id }}">Color:</div>
+              <div class="ai-product-page__spec-value-{{ ai_gen_id }}">{{ block.settings.color_description }}</div>
+            </div>
+          {% endif %}
+        {% endif %}
+
+        {% for option in product.options_with_values %}
+          {% assign option_name_downcase = option.name | downcase %}
+          {% unless option_name_downcase contains 'color' or option_name_downcase contains 'colour' %}
+            <div class="ai-product-page__spec-item-{{ ai_gen_id }}">
+              <div class="ai-product-page__spec-label-{{ ai_gen_id }}">{{ option.name }}:</div>
+              <div class="ai-product-page__length-options-{{ ai_gen_id }}">
+                {% for value in option.values %}
+                  <div class="ai-product-page__length-option-{{ ai_gen_id }}">
+                    <input 
+                      type="radio" 
+                      name="option-{{ option.position }}-{{ ai_gen_id }}" 
+                      id="option-{{ option.position }}-{{ value | handle }}-{{ ai_gen_id }}" 
+                      class="ai-product-page__length-radio-{{ ai_gen_id }}" 
+                      value="{{ value | escape }}"
+                      data-option-position="{{ option.position }}"
+                      {% if forloop.first %}checked{% endif %}
+                    >
+                    <label for="option-{{ option.position }}-{{ value | handle }}-{{ ai_gen_id }}" class="ai-product-page__length-label-{{ ai_gen_id }}">{{ value }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endunless %}
+        {% endfor %}
+
+        {% if block.settings.show_length_help %}
+          <a href="{{ block.settings.length_help_link }}" class="ai-product-page__help-link-{{ ai_gen_id }}">{{ block.settings.length_help_text }}</a>
+        {% endif %}
+      </div>
+
+      <button class="ai-product-page__add-to-bag-{{ ai_gen_id }}" type="button" data-add-to-cart>
+        {{ block.settings.add_to_bag_text }}
+      </button>
+
+      {% if block.settings.show_promo_repeat %}
+        <div class="ai-product-page__promo-repeat-{{ ai_gen_id }}">
+          {{ block.settings.promo_badge_text }}
+        </div>
+      {% endif %}
+
+      <div class="ai-product-page__accordion-{{ ai_gen_id }}">
+        {% if block.settings.description_text != blank %}
+          <div class="ai-product-page__accordion-item-{{ ai_gen_id }}">
+            <button class="ai-product-page__accordion-header-{{ ai_gen_id }}" data-accordion-trigger>
+              <span>{{ block.settings.description_title }}</span>
+              <span class="ai-product-page__accordion-icon-{{ ai_gen_id }}">+</span>
+            </button>
+            <div class="ai-product-page__accordion-content-{{ ai_gen_id }}">
+              <div class="ai-product-page__accordion-text-{{ ai_gen_id }}">
+                {{ block.settings.description_text }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.faq_text != blank %}
+          <div class="ai-product-page__accordion-item-{{ ai_gen_id }}">
+            <button class="ai-product-page__accordion-header-{{ ai_gen_id }}" data-accordion-trigger>
+              <span>{{ block.settings.faq_title }}</span>
+              <span class="ai-product-page__accordion-icon-{{ ai_gen_id }}">+</span>
+            </button>
+            <div class="ai-product-page__accordion-content-{{ ai_gen_id }}">
+              <div class="ai-product-page__accordion-text-{{ ai_gen_id }}">
+                {{ block.settings.faq_text }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if block.settings.show_help_icon %}
+    <div class="ai-product-page__help-icon-{{ ai_gen_id }}">
+      💬
+    </div>
+  {% endif %}
+
+  <script type="application/json" data-product-json>
+    {{ product | json }}
+  </script>
+</product-page-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ProductPage{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.productData = null;
+        this.selectedOptions = {};
+      }
+
+      connectedCallback() {
+        this.loadProductData();
+        this.setupThumbnails();
+        this.setupColorSwatches();
+        this.setupColorCategories();
+        this.setupVariantSelectors();
+        this.setupAccordion();
+        this.setupAddToCart();
+      }
+
+      loadProductData() {
+        const productJson = this.querySelector('[data-product-json]');
+        if (productJson) {
+          this.productData = JSON.parse(productJson.textContent);
+          this.productData.options.forEach(function(option, index) {
+            this.selectedOptions[index + 1] = option.values[0];
+          }.bind(this));
+        }
+      }
+
+      setupThumbnails() {
+        const thumbnails = this.querySelectorAll('.ai-product-page__thumbnail-{{ ai_gen_id }}');
+        const mainImage = this.querySelector('#main-image-{{ ai_gen_id }}');
+        
+        if (!mainImage) return;
+
+        thumbnails.forEach(function(thumbnail) {
+          thumbnail.addEventListener('click', function() {
+            thumbnails.forEach(function(t) {
+              t.classList.remove('active');
+            });
+            thumbnail.classList.add('active');
+            
+            const img = thumbnail.querySelector('img');
+            if (img) {
+              mainImage.src = img.src.replace('width=100', 'width=800');
+            }
+          });
+        });
+      }
+
+      setupColorCategories() {
+        const categoryButtons = this.querySelectorAll('.ai-product-page__color-category-{{ ai_gen_id }}');
+        const swatches = this.querySelectorAll('.ai-product-page__color-swatch-{{ ai_gen_id }}');
+        
+        categoryButtons.forEach(function(button) {
+          button.addEventListener('click', function() {
+            categoryButtons.forEach(function(btn) {
+              btn.classList.remove('active');
+            });
+            button.classList.add('active');
+            
+            const category = button.getAttribute('data-category');
+            
+            swatches.forEach(function(swatch) {
+              const swatchCategory = swatch.getAttribute('data-color-category');
+              
+              if (category === 'all') {
+                swatch.classList.remove('hidden');
+              } else if (swatchCategory === category) {
+                swatch.classList.remove('hidden');
+              } else {
+                swatch.classList.add('hidden');
+              }
+            });
+          });
+        });
+      }
+
+      setupColorSwatches() {
+        const swatches = this.querySelectorAll('.ai-product-page__color-swatch-{{ ai_gen_id }}');
+        
+        swatches.forEach(function(swatch) {
+          swatch.addEventListener('click', function() {
+            if (swatch.classList.contains('unavailable')) return;
+            
+            swatches.forEach(function(s) {
+              s.classList.remove('selected');
+            });
+            swatch.classList.add('selected');
+            
+            const colorValue = swatch.getAttribute('data-color-value');
+            const optionPosition = swatch.getAttribute('data-option-position');
+            
+            if (colorValue && optionPosition) {
+              this.selectedOptions[optionPosition] = colorValue;
+              this.updateVariant();
+            }
+          }.bind(this));
+        }.bind(this));
+      }
+
+      setupVariantSelectors() {
+        const dropdowns = this.querySelectorAll('.ai-product-page__variant-dropdown-{{ ai_gen_id }}');
+        const radios = this.querySelectorAll('.ai-product-page__length-radio-{{ ai_gen_id }}');
+        
+        dropdowns.forEach(function(dropdown) {
+          dropdown.addEventListener('change', function() {
+            const optionPosition = dropdown.getAttribute('data-option-position');
+            this.selectedOptions[optionPosition] = dropdown.value;
+            this.updateVariant();
+          }.bind(this));
+        }.bind(this));
+
+        radios.forEach(function(radio) {
+          radio.addEventListener('change', function() {
+            const optionPosition = radio.getAttribute('data-option-position');
+            this.selectedOptions[optionPosition] = radio.value;
+            this.updateVariant();
+          }.bind(this));
+        }.bind(this));
+      }
+
+      updateVariant() {
+        if (!this.productData) return;
+
+        const selectedVariant = this.productData.variants.find(function(variant) {
+          return variant.option1 === this.selectedOptions[1] &&
+                 variant.option2 === this.selectedOptions[2] &&
+                 variant.option3 === this.selectedOptions[3];
+        }.bind(this));
+
+        if (selectedVariant) {
+          this.currentVariant = selectedVariant;
+          this.updatePrice(selectedVariant);
+          this.updateAvailability(selectedVariant);
+        }
+      }
+
+      updatePrice(variant) {
+        const priceSection = this.querySelector('.ai-product-page__price-section-{{ ai_gen_id }}');
+        if (!priceSection) return;
+
+        const formatter = new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+          minimumFractionDigits: 0
+        });
+
+        let priceHTML = '';
+        if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+          priceHTML = '<span class="ai-product-page__original-price-{{ ai_gen_id }}">' + 
+                      formatter.format(variant.compare_at_price / 100) + 
+                      '</span><span class="ai-product-page__sale-price-{{ ai_gen_id }}">' + 
+                      formatter.format(variant.price / 100) + '</span>';
+        } else {
+          priceHTML = '<span class="ai-product-page__sale-price-{{ ai_gen_id }}">' + 
+                      formatter.format(variant.price / 100) + '</span>';
+        }
+        priceSection.innerHTML = priceHTML;
+      }
+
+      updateAvailability(variant) {
+        const addToCartBtn = this.querySelector('[data-add-to-cart]');
+        if (!addToCartBtn) return;
+
+        if (variant.available) {
+          addToCartBtn.disabled = false;
+          addToCartBtn.textContent = '{{ block.settings.add_to_bag_text }}';
+        } else {
+          addToCartBtn.disabled = true;
+          addToCartBtn.textContent = 'Sold Out';
+        }
+      }
+
+      setupAccordion() {
+        const triggers = this.querySelectorAll('[data-accordion-trigger]');
+        
+        triggers.forEach(function(trigger) {
+          trigger.addEventListener('click', function() {
+            const content = trigger.nextElementSibling;
+            const isActive = trigger.classList.contains('active');
+            
+            triggers.forEach(function(t) {
+              t.classList.remove('active');
+              t.nextElementSibling.classList.remove('active');
+            });
+            
+            if (!isActive) {
+              trigger.classList.add('active');
+              content.classList.add('active');
+            }
+          });
+        });
+      }
+
+      setupAddToCart() {
+        const addToCartBtn = this.querySelector('[data-add-to-cart]');
+        if (!addToCartBtn) return;
+
+        addToCartBtn.addEventListener('click', function() {
+          if (!this.currentVariant) {
+            this.currentVariant = this.productData.variants[0];
+          }
+
+          const formData = {
+            items: [{
+              id: this.currentVariant.id,
+              quantity: 1
+            }]
+          };
+
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+          })
+          .then(function(response) {
+            return response.json();
+          })
+          .then(function(data) {
+            window.location.href = '/cart';
+          })
+          .catch(function(error) {
+            console.error('Error:', error);
+          });
+        }.bind(this));
+      }
+    }
+
+    customElements.define('product-page-{{ ai_gen_id }}', ProductPage{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "header",
+      "content": "Product title"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Badges"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_corner_badge",
+      "label": "Show corner badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "corner_badge_text",
+      "label": "Corner badge text",
+      "default": "Get $20 Off"
+    },
+    {
+      "type": "color",
+      "id": "corner_badge_bg",
+      "label": "Corner badge background",
+      "default": "#ff4444"
+    },
+    {
+      "type": "color",
+      "id": "corner_badge_text_color",
+      "label": "Corner badge text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promo_badge",
+      "label": "Show promo badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_badge_text",
+      "label": "Promo badge text",
+      "default": "Take 25% Off Sitewide"
+    },
+    {
+      "type": "color",
+      "id": "promo_badge_bg",
+      "label": "Promo badge background",
+      "default": "#fff3cd"
+    },
+    {
+      "type": "color",
+      "id": "promo_badge_text_color",
+      "label": "Promo badge text",
+      "default": "#856404"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promo_repeat",
+      "label": "Repeat promo below button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Rating"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Rating value",
+      "default": "4.5"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "4844"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#ffc107"
+    },
+    {
+      "type": "header",
+      "content": "Pricing"
+    },
+    {
+      "type": "color",
+      "id": "original_price_color",
+      "label": "Original price",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "sale_price_color",
+      "label": "Sale price",
+      "default": "#dc3545"
+    },
+    {
+      "type": "header",
+      "content": "Product specifications"
+    },
+    {
+      "type": "text",
+      "id": "best_for_text",
+      "label": "Best for text",
+      "default": "All hair types"
+    },
+    {
+      "type": "select",
+      "id": "color_display_style",
+      "label": "Color display style",
+      "options": [
+        {
+          "value": "swatches",
+          "label": "Color swatches"
+        },
+        {
+          "value": "dropdown",
+          "label": "Dropdown menu"
+        }
+      ],
+      "default": "swatches"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_color_categories",
+      "label": "Show color categories",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "color_categories",
+      "label": "Color categories",
+      "default": "Browns, Blondes, Reds, Blacks"
+    },
+    {
+      "type": "text",
+      "id": "color_description",
+      "label": "Color description",
+      "default": "Mocha Brown base painted with Chestnut Brown highlights"
+    },
+    {
+      "type": "color",
+      "id": "category_border_color",
+      "label": "Category border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "category_hover_border",
+      "label": "Category hover border",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "category_active_bg",
+      "label": "Category active background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "category_active_text",
+      "label": "Category active text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "category_active_border",
+      "label": "Category active border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "swatch_border_color",
+      "label": "Swatch border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "swatch_hover_color",
+      "label": "Swatch hover border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "swatch_selected_color",
+      "label": "Swatch selected border",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_length_help",
+      "label": "Show length help link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "length_help_text",
+      "label": "Length help text",
+      "default": "Which length is for me?"
+    },
+    {
+      "type": "url",
+      "id": "length_help_link",
+      "label": "Length help link"
+    },
+    {
+      "type": "header",
+      "content": "Variant options style"
+    },
+    {
+      "type": "color",
+      "id": "option_border_color",
+      "label": "Border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "option_hover_border",
+      "label": "Hover border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "option_selected_bg",
+      "label": "Selected background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "option_selected_text",
+      "label": "Selected text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "option_selected_border",
+      "label": "Selected border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link color",
+      "default": "#0066cc"
+    },
+    {
+      "type": "header",
+      "content": "Add to bag button"
+    },
+    {
+      "type": "text",
+      "id": "add_to_bag_text",
+      "label": "Button text",
+      "default": "ADD TO BAG"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Hover background",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Thumbnails"
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_border_color",
+      "label": "Border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_hover_color",
+      "label": "Hover border",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_active_color",
+      "label": "Active border",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Accordion sections"
+    },
+    {
+      "type": "text",
+      "id": "description_title",
+      "label": "Description title",
+      "default": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description_text",
+      "label": "Description text",
+      "default": "<p>Premium quality clip-in hair extensions made from 100% human hair. Easy to apply and remove, perfect for adding length and volume.</p>"
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "FAQ title",
+      "default": "FAQs"
+    },
+    {
+      "type": "richtext",
+      "id": "faq_text",
+      "label": "FAQ text",
+      "default": "<p>How long do they last? With proper care, our extensions can last 6-12 months. Can I style them? Yes, you can use heat tools up to 180°C.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Help icon"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_help_icon",
+      "label": "Show help icon",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "help_icon_bg",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "help_icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product page"
+    }
+  ]
+}
+{% endschema %}

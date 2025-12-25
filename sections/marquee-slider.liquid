@@ -1,0 +1,86 @@
+<style>
+.marquee-section {
+  overflow: hidden;
+  background: {{ section.settings.background_color }};
+  padding: {{ section.settings.padding }}px 0;
+}
+
+.marquee-content {
+  display: flex;
+  animation: scroll {{ section.settings.speed }}s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.marquee-text {
+  padding: 0 50px;
+  font-size: {{ section.settings.font_size }}px;
+  color: {{ section.settings.text_color }};
+  font-weight: {{ section.settings.font_weight }};
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+</style>
+
+<div class="marquee-section">
+  <div class="marquee-content">
+    {% for i in (1..10) %}
+      <span class="marquee-text">{{ section.settings.marquee_text }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Marquee Text",
+      "default": "Free Shipping on Orders Over ₹999"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed (seconds)",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 14,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Slider"
+    }
+  ]
+}
+{% endschema %}
